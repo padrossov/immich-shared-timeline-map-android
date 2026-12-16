@@ -11,6 +11,7 @@ on:
     branches: [shared-albums]
     paths:
       - 'mobile/**'
+      - 'native/**'
       - 'open-api/**'
       - 'i18n/**'
       - 'patches/shared-albums/**'
@@ -84,7 +85,7 @@ jobs:
           # Only unused preinstalled tools/images on this ephemeral runner.
           # Java, Node, Flutter and Android platform/build tools are retained.
           sudo rm -rf /usr/share/dotnet /usr/local/.ghcup /opt/ghc /usr/local/swift /opt/hostedtoolcache/CodeQL
-          sudo rm -rf "${ANDROID_HOME:?}/system-images" "${ANDROID_HOME:?}/ndk"
+          sudo rm -rf "${ANDROID_HOME:?}/system-images"
           if command -v docker >/dev/null && sudo docker info >/dev/null 2>&1; then
             sudo docker image prune --all --force
           fi
@@ -105,7 +106,18 @@ jobs:
           channel: stable
           cache: true
       - name: Install OpenAPI generator
-        run: npm install --global @openapitools/openapi-generator-cli@2.41.0
+        run: npm install --global @openapitools/openapi-generator-cli@2.42.0
+      - name: Set up native build tools
+        working-directory: immich
+        run: |
+          set -euo pipefail
+          toolchain=$(sed -n 's/^channel = "\(.*\)"$/\1/p' native/crates/native_core_ffi/rust-toolchain.toml)
+          test -n "$toolchain"
+          rustup toolchain install "$toolchain" --profile minimal --target aarch64-linux-android
+          printf 'RUSTUP_TOOLCHAIN=%s\n' "$toolchain" >> "$GITHUB_ENV"
+          sudo apt-get update -q
+          sudo apt-get install -y --no-install-recommends libclang-dev
+          sdkmanager 'ndk;28.2.13676358'
       - name: Generate SDK and application code
         run: bash immich/patches/shared-albums/build.sh immich prepare
       - name: Analyze and test
@@ -117,7 +129,7 @@ jobs:
           path: |
             ~/.gradle/caches
             ~/.gradle/wrapper
-          key: immich-3.3.5-gradle-${{ runner.os }}-v1
+          key: immich-3.4.3-gradle-${{ runner.os }}-v1
       - name: Prepare runner memory and diagnostics
         run: |
           free -h
@@ -169,7 +181,7 @@ jobs:
           path: |
             ~/.gradle/caches
             ~/.gradle/wrapper
-          key: immich-3.3.5-gradle-${{ runner.os }}-v1
+          key: immich-3.4.3-gradle-${{ runner.os }}-v1
       - name: Upload build diagnostics
         if: always()
         uses: actions/upload-artifact@043fb46d1a93c77aae656e7c1c64a875d1fc6a0a
