@@ -1,7 +1,7 @@
 {
   "repository": "https://github.com/immich-app/immich",
-  "tag": "v3.3.6",
-  "commit": "587f549f46f1cd1822a06e16dcccecef04ea4565",
+  "tag": "v3.4.3",
+  "commit": "3cda48cf1587ab1d7bece6a52418bc78b4f98789",
   "flutter": "3.47.2",
   "status": "patch_application_verified",
   "implemented": true,
@@ -26,7 +26,7 @@
   ],
   "android_application_id": "app.alextran.immich.sharedalbums",
   "android_display_name": "Immich",
-  "signing": "explicit CI development keystore, cached; caller-provided release keystore takes precedence",
+  "signing": "Persistent fork release certificate verified by GitHub Actions",
   "fork": "https://github.com/padrossov/immich-shared-timeline-map-android",
   "feature_branch": "shared-albums"
 }

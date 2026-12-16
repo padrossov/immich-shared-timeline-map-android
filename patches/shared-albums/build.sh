@@ -9,6 +9,14 @@ if [[ "$phase" == all || "$phase" == prepare ]]; then
   bash bin/generate-dart-sdk.sh
   cd "$source_dir/mobile"
   flutter pub get --enforce-lockfile
+  node scripts/build_runner_patch.mjs
+  (
+    cd "$source_dir/native/crates/native_core_ffi"
+    cargo build --locked -p native_core_ffi
+    cd "$source_dir/native/native_core"
+    flutter pub get
+    dart run ffigen --config ffigen.yaml
+  )
   dart run drift_dev make-migrations
   dart run build_runner build
   while IFS= read -r pigeon_file; do
