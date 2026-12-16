@@ -107,6 +107,10 @@ jobs:
           cache: true
       - name: Install OpenAPI generator
         run: npm install --global @openapitools/openapi-generator-cli@2.42.0
+      - name: Set up Android SDK and NDK
+        uses: android-actions/setup-android@be39fa834029ff78f1a44aa3bb0819b8fc2bd8fd
+        with:
+          packages: 'ndk;28.2.13676358'
       - name: Set up native build tools
         working-directory: immich
         run: |
@@ -117,7 +121,6 @@ jobs:
           printf 'RUSTUP_TOOLCHAIN=%s\n' "$toolchain" >> "$GITHUB_ENV"
           sudo apt-get update -q
           sudo apt-get install -y --no-install-recommends libclang-dev
-          sdkmanager 'ndk;28.2.13676358'
       - name: Generate SDK and application code
         run: bash immich/patches/shared-albums/build.sh immich prepare
       - name: Analyze and test
