@@ -98,15 +98,15 @@ jobs:
       - name: Setup Node
         uses: actions/setup-node@v4
         with:
-          node-version: '24.22.1'
+          node-version: '26.15.1'
       - name: Setup Flutter
         uses: subosito/flutter-action@v2
         with:
-          flutter-version: '3.47.2'
+          flutter-version: '3.47.9'
           channel: stable
           cache: true
       - name: Install OpenAPI generator
-        run: npm install --global @openapitools/openapi-generator-cli@2.42.0
+        run: npm install --global @openapitools/openapi-generator-cli@2.44.0
       - name: Set up Android SDK and NDK
         uses: android-actions/setup-android@be39fa834029ff78f1a44aa3bb0819b8fc2bd8fd
         with:
@@ -132,7 +132,7 @@ jobs:
           path: |
             ~/.gradle/caches
             ~/.gradle/wrapper
-          key: immich-3.4.3-gradle-${{ runner.os }}-v1
+          key: immich-4.0.1-gradle-${{ runner.os }}-v1
       - name: Prepare runner memory and diagnostics
         run: |
           free -h
@@ -184,7 +184,7 @@ jobs:
           path: |
             ~/.gradle/caches
             ~/.gradle/wrapper
-          key: immich-3.4.3-gradle-${{ runner.os }}-v1
+          key: immich-4.0.1-gradle-${{ runner.os }}-v1
       - name: Upload build diagnostics
         if: always()
         uses: actions/upload-artifact@043fb46d1a93c77aae656e7c1c64a875d1fc6a0a

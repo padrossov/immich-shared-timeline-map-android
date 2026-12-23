@@ -1,8 +1,8 @@
 {
   "repository": "https://github.com/immich-app/immich",
-  "tag": "v3.4.3",
-  "commit": "3cda48cf1587ab1d7bece6a52418bc78b4f98789",
-  "flutter": "3.47.2",
+  "tag": "v4.0.1",
+  "commit": "276e3c4d6ad2090ae82fbd530a3cef6912ecae1a",
+  "flutter": "3.47.9",
   "status": "patch_application_verified",
   "implemented": true,
   "validated_versions": [

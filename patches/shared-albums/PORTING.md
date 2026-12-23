@@ -1,6 +1,6 @@
 # Wartung im Fork
 
-Im Branch `shared-albums` liegen die Änderungen als echte Git-Commits auf v3.4.3. Für neue Versionen bevorzugt einen Arbeitsbranch davon anlegen und den gewünschten stabilen Upstream-Tag mergen. Konflikte auflösen, Werkzeugversionen prüfen und Build/Tests ausführen. Anschließend die Patchdatei gegen die neue Basis exportieren und ihre Anwendbarkeit auf einem sauberen Checkout prüfen. Die Patchdatei wird im Fork-Build nicht erneut angewendet.
+Im Branch `shared-albums` liegen die Änderungen als echte Git-Commits auf v4.0.1. Für neue Versionen bevorzugt einen Arbeitsbranch davon anlegen und den gewünschten stabilen Upstream-Tag mergen. Konflikte auflösen, Werkzeugversionen prüfen und Build/Tests ausführen. Anschließend die Patchdatei gegen die neue Basis exportieren und ihre Anwendbarkeit auf einem sauberen Checkout prüfen. Die Patchdatei wird im Fork-Build nicht erneut angewendet.
 
 Der Release-Build läuft im Fork. Ein Push mit App-Änderungen in `shared-albums` startet den Build und veröffentlicht nach erfolgreicher Prüfung eine signierte APK. Anleitung und Signierung: [README-IMMICH2.md](../../README-IMMICH2.md).
 
@@ -59,4 +59,4 @@ Weitere veränderte Pfade ausdrücklich ergänzen. Danach die exportierten Datei
 
 `apply.py` prüft standardmäßig den exakten Upstream-Commit und einen sauberen Arbeitsbaum. `--allow-other-base` ist ausschließlich für einen bewussten Übertragungsversuch vorgesehen; auch dann bleibt `git apply --check` verbindlich.
 
-`build.sh` benötigt Flutter 3.47.2, Java, das Android SDK, Rust nach `native/crates/native_core_ffi/rust-toolchain.toml`, libclang, Node und `openapi-generator-cli` in der von Upstream festgelegten Version. Der Workflow richtet diese Werkzeuge auf GitHub Actions ein. Er baut ARM64 für moderne Android-Geräte. Die APK wird erst nach erfolgreicher Analyse und Tests als Actions-Artefakt hochgeladen und im Fork veröffentlicht.
+`build.sh` benötigt Flutter 3.47.9, Java, das Android SDK, Rust nach `native/crates/native_core_ffi/rust-toolchain.toml`, libclang, Node und `openapi-generator-cli` in der von Upstream festgelegten Version. Der Workflow richtet diese Werkzeuge auf GitHub Actions ein. Er baut ARM64 für moderne Android-Geräte. Die APK wird erst nach erfolgreicher Analyse und Tests als Actions-Artefakt hochgeladen und im Fork veröffentlicht.

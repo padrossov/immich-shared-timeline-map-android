@@ -1,6 +1,6 @@
 > **Android-Fork:** [APK herunterladen](https://github.com/padrossov/immich-shared-timeline-map-android/releases/latest) · [Build & Release starten](https://github.com/padrossov/immich-shared-timeline-map-android/actions/workflows/immich2-release.yml) · [Anleitung](https://github.com/padrossov/immich-shared-timeline-map-android/blob/shared-albums/README-IMMICH2.md)
 >
-> App-Quellcode: Branch `shared-albums`. Zum Bauen in Actions `source_ref: shared-albums` verwenden. Einmalig muss der vorhandene Signierungsschlüssel als `ANDROID_KEYSTORE_BASE64` im Fork hinterlegt werden.
+> App-Quellcode: Branch `shared-albums`. Zum Bauen in Actions `source_ref: shared-albums` verwenden. Einmalig muss der vorhandene Signierungsschlüssel als `ANDROID_RELEASE_KEYSTORE_BASE64` im Fork hinterlegt werden.
 
 <p align="center"> 
   <br/>
@@ -13,7 +13,13 @@
 </p>
 
 <p align="center">
-<img src="design/immich-logo-stacked-light.svg" width="300" title="Login With Custom URL">
+  <picture>
+    <img
+      src="design/immich-logo-stacked-light.svg"
+      alt="Immich Logo"
+      width="300"
+    />
+  </picture>
 </p>
 <h3 align="center">High performance self-hosted photo and video management solution</h3>
 <br/>
