@@ -120,7 +120,7 @@ jobs:
           rustup toolchain install "$toolchain" --profile minimal --target aarch64-linux-android
           printf 'RUSTUP_TOOLCHAIN=%s\n' "$toolchain" >> "$GITHUB_ENV"
           sudo apt-get update -q
-          sudo apt-get install -y --no-install-recommends libclang-dev
+          sudo apt-get install -y --no-install-recommends libclang-dev nasm
       - name: Generate SDK and application code
         run: bash immich/patches/shared-albums/build.sh immich prepare
       - name: Analyze and test
